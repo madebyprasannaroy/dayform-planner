@@ -1,0 +1,9 @@
+AGENTS.md
+node_modules
+.next
+dist
+.DS_Store
+*.local
+.vercel
+qa-artifacts
+*.tsbuildinfo
