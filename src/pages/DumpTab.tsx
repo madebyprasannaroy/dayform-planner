@@ -1,0 +1,53 @@
+import { useState, type FormEvent } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowDownToLine, CalendarDays, Check, ChevronDown, Clock3, Flower2, Inbox, Plus, Send, Sprout, Sun, Trash2, Undo2, X } from 'lucide-react'
+import { dayKey, elapsedDays, haptic, shiftedDay, useApp, type Task } from '../context/AppContext'
+import Modal from '../components/Modal'
+
+export function capturedAgo(timestamp: string, now = Date.now()) {
+  const minutes = Math.max(0, Math.floor((now - Date.parse(timestamp)) / 60000))
+  if (minutes < 1) return 'Just now'
+  if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`
+  const days = elapsedDays(dayKey(new Date(timestamp)), dayKey(new Date(now)))
+  return `${days} ${days === 1 ? 'day' : 'days'} ago`
+}
+
+function ThoughtTitle({ title }: { title: string }) {
+  let url: URL | undefined
+  try { const candidate = new URL(title); if (candidate.protocol === 'https:' || candidate.protocol === 'http:') url = candidate } catch { /* Thoughts are normally plain text. */ }
+  return <h3>{url ? <a href={url.href} target="_blank" rel="noreferrer noopener">{title}</a> : title}</h3>
+}
+
+function DumpCard({ task }: { task: Task }) {
+  const { now, moveTask, convertDump, buryTask } = useApp()
+  const [triage, setTriage] = useState<'today' | 'habit' | null>(null)
+  const [scheduling, setScheduling] = useState(false)
+  return <motion.article layout className="dump-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .18 }}><div className="dump-card-meta"><span><Clock3 size={12} />{capturedAgo(task.createdAt, now)}</span><span className="eyebrow">CAPTURED, NOT COMMITTED</span></div><ThoughtTitle title={task.title} /><div className="dump-actions"><button aria-expanded={triage === 'today'} onClick={() => { haptic(); setTriage(triage === 'today' ? null : 'today') }}><Sun size={16} />Do Today</button><button onClick={() => { haptic(); setScheduling(true); setTriage(null) }}><CalendarDays size={16} />Schedule</button><button aria-expanded={triage === 'habit'} onClick={() => { haptic(); setTriage(triage === 'habit' ? null : 'habit') }}><Sprout size={16} />Make Habit</button><button className="bury-action" onClick={() => { haptic(); buryTask(task.id) }}><Flower2 size={16} />Bury</button></div>
+    <AnimatePresence initial={false}>{triage && <motion.div className="inline-triage" key={triage} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}><div className="inline-triage-inner"><div><span className="eyebrow">{triage === 'today' ? 'SEND TO TODAY WITH A PRIORITY' : 'TURN A THOUGHT INTO A RITUAL'}</span><button className="icon-button" aria-label="Close triage options" onClick={() => setTriage(null)}><X size={16} /></button></div>{triage === 'today' ? <div className="form-pills">{(['high', 'med', 'low'] as const).map(p => <button key={p} className={`form-pill priority-${p}`} onClick={() => { haptic(); moveTask(task.id, 'today', p) }}><span className="priority-dot" />{p === 'high' ? 'High' : p === 'med' ? 'Med' : 'Low'}<Check size={13} /></button>)}</div> : <><div className="form-pills"><button className="form-pill" onClick={() => { haptic(); convertDump(task.id, 'build') }}><Plus size={16} />Build a habit</button><button className="form-pill" onClick={() => { haptic(); convertDump(task.id, 'break') }}><Undo2 size={16} />Break a pattern</button></div><p className="form-hint">Moves this thought into your Today rituals. New habits start at 60 HP.</p></>}</div></motion.div>}</AnimatePresence>
+    {scheduling && <ScheduleModal task={task} onClose={() => setScheduling(false)} />}
+  </motion.article>
+}
+
+function ScheduleModal({ task, onClose }: { task: Task; onClose: () => void }) {
+  const { scheduleTask } = useApp()
+  const [date, setDate] = useState(shiftedDay(1))
+  return <Modal title="A little room for later." eyebrow="SCHEDULE THIS THOUGHT" onClose={onClose}><p className="schedule-task-title">{task.title}</p><form onSubmit={e => { e.preventDefault(); if (date >= dayKey()) { haptic(); scheduleTask(task.id, date); onClose() } }}><label className="field-label" htmlFor="dump-schedule-date">When would you like to do this?</label><input id="dump-schedule-date" type="date" required min={dayKey()} max="9999-12-31" value={date} onChange={e => setDate(e.target.value)} /><div className="schedule-shortcuts">{[{ label: 'Tomorrow', value: shiftedDay(1) }, { label: 'In 3 days', value: shiftedDay(3) }, { label: 'Next week', value: shiftedDay(7) }].map(choice => <button className={`form-pill ${date === choice.value ? 'selected' : ''}`} aria-pressed={date === choice.value} key={choice.label} type="button" onClick={() => { haptic(); setDate(choice.value) }}>{choice.label}</button>)}</div><p className="modal-copy">Your thought will appear on the Calendar and return to Today on its due date.</p><button className="button primary full" type="submit"><CalendarDays size={18} />Save to Calendar</button></form></Modal>
+}
+
+export default function DumpTab() {
+  const { state, addDumpItem, moveTask, deleteBuriedTask } = useApp()
+  const [thought, setThought] = useState('')
+  const [graveyardOpen, setGraveyardOpen] = useState(false)
+  const [deleting, setDeleting] = useState<Task | null>(null)
+  const inbox = state.tasks.filter(t => t.status === 'dump').sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const graveyard = state.tasks.filter(t => t.status === 'graveyard').sort((a, b) => (b.buriedAt ?? b.createdAt).localeCompare(a.buriedAt ?? a.createdAt))
+  const capture = (e: FormEvent) => { e.preventDefault(); if (!thought.trim()) return; haptic(); addDumpItem(thought); setThought('') }
+  return <section className="dump-page"><header className="tab-intro"><div><p className="eyebrow"><span className="accent-square" />CLEAR YOUR MENTAL TABS</p><h1>Off your mind.<br /><span>Into here.</span></h1><p>Messy ideas welcome. You can make sense of them later.</p></div><span className="tab-intro-art" aria-hidden="true"><ArrowDownToLine size={72} strokeWidth={1.2} /><span>LESS HOLDING ON.<br />MORE HEADSPACE.</span></span></header>
+    <form className="dump-capture" onSubmit={capture}><span className="capture-icon"><Plus size={23} /></span><input aria-label="Dump a thought, link, or random task" placeholder="Dump a thought, link, or random task..." maxLength={500} value={thought} onChange={e => setThought(e.target.value)} /><button aria-label="Capture thought" disabled={!thought.trim()} type="submit"><Send size={20} /><span>Capture</span></button></form><div className="capture-caption"><span>NO DATES. NO DECISIONS. JUST GET IT OUT.</span><span>ENTER TO CAPTURE <span aria-hidden="true">↵</span></span></div>
+    <div className="dump-layout"><section className="dump-inbox" aria-label="Brain dump inbox"><div className="section-heading"><div className="heading-group"><Inbox size={21} /><h2>The loose ends<span className="heading-period">.</span></h2></div><span className="count-label">{String(inbox.length).padStart(2, '0')} {inbox.length === 1 ? 'THOUGHT' : 'THOUGHTS'}</span></div><div className="dump-card-list"><AnimatePresence initial={false}>{inbox.map(task => <DumpCard key={task.id} task={task} />)}</AnimatePresence>{!inbox.length && <div className="dump-empty"><Inbox size={42} strokeWidth={1.2} /><h3>A little more headspace.</h3><p>Your inbox is clear. Drop a thought above whenever it needs somewhere to land.</p></div>}</div></section><aside className="dump-fieldnote"><span className="eyebrow">A PERMISSION SLIP</span><span className="fieldnote-spark" aria-hidden="true">✳</span><h2>Every thought<br />doesn’t need<br />a to-do list.</h2><p>Some become plans.<br />Some become habits.<br />Some can just be let go.</p><span className="eyebrow">YOU GET TO CHOOSE.</span></aside></div>
+    <section className="graveyard-section"><button className="graveyard-heading" aria-expanded={graveyardOpen} aria-controls="task-graveyard" onClick={() => { haptic(); setGraveyardOpen(!graveyardOpen) }}><span className="graveyard-symbol"><Flower2 size={24} strokeWidth={1.4} /></span><span><span className="eyebrow">LET GO, WITHOUT LOSING IT</span><strong>Task Graveyard</strong></span><span className="count-label">{graveyard.length}</span><ChevronDown size={20} className={graveyardOpen ? 'graveyard-chevron open' : 'graveyard-chevron'} /></button><AnimatePresence initial={false}>{graveyardOpen && <motion.div id="task-graveyard" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="graveyard-content"><p className="graveyard-intro">Letting something go is a decision, too. These can rest here until you’re ready.</p>{graveyard.length ? graveyard.map(task => <motion.article layout key={task.id} className="graveyard-card"><div><span className="abandoned-badge">Abandoned after {elapsedDays(dayKey(new Date(task.createdAt)), dayKey(new Date(task.buriedAt ?? task.createdAt)))} days</span><ThoughtTitle title={task.title} />{task.buriedAt && <span className="buried-date">Laid to rest {new Date(task.buriedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>}</div><div className="graveyard-actions"><button className="button" onClick={() => { haptic(); moveTask(task.id, 'today') }}><Undo2 size={16} />Resurrect to Today</button><button className="text-button clear-forever" aria-label={`Clear forever: ${task.title}`} onClick={() => { haptic(); setDeleting(task) }}><Trash2 size={15} />Clear Forever</button></div></motion.article>) : <div className="graveyard-empty"><Flower2 size={28} /><p>Nothing laid to rest. Bury a thought when it’s time to let it go.</p></div>}</motion.div>}</AnimatePresence></section><p className="dump-footer"><Sprout size={14} />Not everything needs to grow. Some things just need a place to land.</p>
+    {deleting && <Modal title="Let this one go for good?" eyebrow="CLEAR FOREVER" onClose={() => setDeleting(null)}><p className="schedule-task-title">{deleting.title}</p><p className="modal-copy">This permanently removes the thought from this device. It can’t be resurrected afterward. A previously exported backup will still keep its copy.</p><div className="modal-footer"><button className="button" onClick={() => setDeleting(null)}>Keep resting</button><button className="button danger-button" onClick={() => { haptic(); deleteBuriedTask(deleting.id); setDeleting(null) }}><Trash2 size={16} />Clear forever</button></div></Modal>}
+  </section>
+}
