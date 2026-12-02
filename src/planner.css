@@ -1,0 +1,216 @@
+body { min-width: 0; }
+.planner-page,.dump-page { padding-top: 42px; }
+.tab-intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 32px; }
+.tab-intro .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--muted); margin-bottom: 16px; font-size: 10px; }
+.tab-intro h1 { font-size: clamp(44px, 4.7vw, 64px); position: relative; z-index: 0; }
+.tab-intro h1 > span::after { height: 5px; }
+.tab-intro > div > p:last-child { font-size: 15px; color: var(--muted); line-height: 1.7; margin-top: 18px; }
+.tab-intro-art { display: flex; flex-direction: column; align-items: center; gap: 19px; width: 200px; color: var(--accent); transform: rotate(8deg); margin-right: 30px; }
+.tab-intro-art > span { text-align: center; font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.8px; line-height: 1.7; color: var(--ink); }
+.planner-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 25px; }
+.layer-filters { display: inline-flex; gap: 5px; }
+.layer-filters > button { min-height: 48px; padding: 10px 17px; border: 1px solid var(--line); font-size: 13px; background: var(--surface); }
+.layer-filters > .selected { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.add-plan { min-width: 145px; }
+.calendar-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; align-items: start; gap: 28px; }
+.calendar-main { min-width: 0; }
+.calendar-panel { border: var(--border-width) solid var(--border); box-shadow: var(--shadow); background: var(--surface); padding: 25px; }
+.calendar-navigation { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.calendar-navigation .eyebrow { font-size: 8px; color: var(--muted); margin-bottom: 6px; }
+.calendar-navigation h2 { font-size: 25px; }
+.calendar-navigation-actions { display: flex; align-items: center; gap: 1px; }
+.calendar-today { min-height: 48px; padding: 8px 12px; font-size: 12px; border: 1px solid var(--line); }
+.calendar-navigation-actions .icon-button { width: 40px; }
+.calendar-view-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 23px 0 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 13px; font-size: 10px; color: var(--muted); font-family: var(--font-mono); }
+.calendar-legend > span,.agenda-entry-meta > span { display: inline-flex; align-items: center; gap: 5px; }
+.dot-event,.dot-task,.dot-capsule { display: inline-block; height: 6px; width: 6px; border-radius: 50%; flex-shrink: 0; }
+.dot-event { background: var(--accent); }
+.dot-task { background: #5287b7; }
+.dot-capsule { background: #a37c32; }
+.view-toggle { display: flex; gap: 2px; padding: 3px; background: var(--surface-alt); border: 1px solid var(--line); }
+.view-toggle > button { font-size: 11px; min-height: 40px; padding: 8px 10px; color: var(--muted); }
+.view-toggle > .selected { color: var(--ink); border: 1px solid var(--line); background: var(--surface); }
+.calendar-grid { width: 100%; }
+.calendar-week-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 5px; }
+.weekday-row { padding: 12px 0; font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+.weekday-row > span { text-align: center; }
+.calendar-day { min-height: 65px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; position: relative; background: var(--bg); border: 1px solid transparent; font-size: 16px; font-weight: 500; }
+.calendar-day:hover { border-color: var(--line); }
+.calendar-day.outside-month { color: var(--muted); background: transparent; }
+.calendar-day.is-today:not(.selected) { border-color: var(--ink); }
+.calendar-day.is-today:not(.selected)::after { content: ''; position: absolute; width: 4px; height: 4px; top: 7px; right: 7px; background: var(--accent); }
+.calendar-day.selected { background: var(--accent); border-color: var(--border); color: var(--accent-ink); box-shadow: 2px 2px 0 var(--ink); z-index: 1; }
+.calendar-day.selected .dot-event { background: var(--accent-ink); }
+.calendar-day.selected .dot-task { background: #244866; }
+.calendar-day.selected .dot-capsule { background: #674f23; }
+.day-dots { height: 5px; display: flex; align-items: center; justify-content: center; gap: 3px; }
+.day-dots > i { width: 4px; height: 4px; }
+.calendar-footnote { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 9px; color: var(--muted); margin-top: 18px; border-top: 1px solid var(--line); padding-top: 17px; line-height: 1.6; }
+.agenda-panel { border: var(--border-width) solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+.agenda-header { padding: 22px; border-bottom: var(--border-width) solid var(--border); background: var(--orange-paper); }
+.agenda-header > .eyebrow { font-size: 8px; margin-bottom: 14px; }
+.agenda-header > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.agenda-header h2 { font-size: 30px; }
+.agenda-header h2 > span { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; margin-top: 6px; font-weight: 400; }
+.agenda-header .count-label { background: transparent; border-color: #12121244; }
+.agenda-list { padding: 0 20px; }
+.agenda-entry { padding: 23px 0; border-bottom: 1px solid var(--line); }
+.agenda-entry-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 9px; color: var(--muted); }
+.agenda-entry-meta > span { gap: 5px; }
+.agenda-entry h3 { font-size: 18px; letter-spacing: -.4px; line-height: 1.5; margin-top: 13px; overflow-wrap: anywhere; }
+.agenda-entry > p { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agenda-task-details { display: flex; gap: 18px; margin: 15px 0; font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+.agenda-task-details > span { display: flex; align-items: center; gap: 6px; }
+.agenda-entry .button { font-size: 12px; }
+.in-today { display: inline-flex; align-items: center; gap: 5px; color: var(--success); font-size: 12px; min-height: 30px; }
+.agenda-empty { padding: 35px 0; text-align: center; }
+.agenda-empty > svg { margin: 0 auto 17px; color: var(--muted); }
+.agenda-empty h3 { font-weight: 500; }
+.agenda-empty > p { font-size: 13px; color: var(--muted); line-height: 1.8; margin: 10px 0 22px; }
+.agenda-footer { display: flex; gap: 8px; padding: 16px 20px; color: var(--muted); border-top: 1px solid var(--line); }
+.agenda-footer p { font-size: 10px; line-height: 1.7; }
+.agenda-list .capsule-card { margin: 20px 0; }
+.capsule-shelf { margin-top: 35px; }
+.capsule-shelf .section-heading .eyebrow { font-size: 8px; }
+.capsule-shelf .text-button { font-size: 12px; white-space: nowrap; }
+.capsule-shelf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.capsule-card { position: relative; padding: 20px; border: 1px dashed var(--ink); background: var(--bg); text-align: center; min-width: 0; }
+.capsule-card.sealed { background-image: repeating-linear-gradient(135deg, transparent, transparent 12px, #a98a6009 12px, #a98a6009 13px); }
+.capsule-card.ready { border: var(--border-width) solid var(--border); background: var(--accent-wash); box-shadow: var(--shadow); }
+.capsule-card.opened { background: var(--surface); box-shadow: none; }
+.capsule-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); text-align: left; }
+.capsule-card-top .eyebrow { font-size: 8px; letter-spacing: .8px; }
+.capsule-seal { margin: 20px auto 15px; width: 58px; height: 58px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background: var(--surface-alt); border-radius: 50%; }
+.ready .capsule-seal { background: var(--accent); border-color: var(--border); color: var(--accent-ink); }
+.opened .capsule-seal { background: var(--accent-wash); color: var(--accent); }
+.capsule-card h3 { font-weight: 500; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.capsule-countdown { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 9px 0 17px; }
+.sealed-label { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: var(--font-mono); font-size: 8px; letter-spacing: .4px; color: var(--muted); line-height: 1.8; }
+.capsule-card .button { font-size: 13px; }
+.capsule-message { overflow: hidden; text-align: left; }
+.capsule-message > p { margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--line); font-size: 17px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.capsule-message > span { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 20px 0 0; font-size: 11px; color: var(--success); }
+.capsule-confetti { pointer-events: none; position: absolute; top: 40%; left: 50%; z-index: 1; }
+.capsule-confetti > span { display: block; position: absolute; width: 7px; height: 4px; background: var(--accent); }
+.capsule-confetti > span:nth-child(3n) { background: #5287b7; }
+.capsule-confetti > span:nth-child(3n + 1) { background: var(--ink); }
+.shelf-empty { display: flex; align-items: center; gap: 15px; border: 1px dashed var(--line); padding: 20px; margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.entry-types { display: flex; gap: 5px; margin-bottom: 25px; }
+.entry-types > button { flex: 1; min-height: 78px; border: 1px solid var(--line); font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 8px; }
+.entry-types > button.selected { border-color: var(--ink); background: var(--accent-wash); }
+.form-fields { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; margin-top: 22px; }
+.form-fields.single { grid-template-columns: 1fr; }
+.form-fields > div { min-width: 0; }
+.form-fields input { min-width: 0; }
+.planner-fieldset { border: 0; padding: 0; margin: 24px 0; min-width: 0; }
+.planner-fieldset > legend { margin-bottom: 10px; font-size: 13px; font-weight: 500; }
+.form-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.form-pill { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 48px; padding: 10px 17px; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); background: var(--surface); }
+.form-pill:hover { border-color: var(--ink); background: var(--accent-wash); }
+.form-pill.selected { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.form-pill .priority-dot { width: 6px; height: 6px; }
+.planner-message { margin-top: 23px; }
+.form-hint { display: flex; align-items: start; gap: 6px; font-size: 11px; color: var(--muted); line-height: 1.8; margin-top: 12px; }
+.form-hint svg { margin-top: 3px; }
+.planner-form > .button:last-child { margin-top: 25px; }
+.reminder-control { margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--line); }
+.reminder-switch { display: flex; align-items: center; gap: 12px; min-height: 54px; width: 100%; text-align: left; }
+.reminder-switch > span:nth-child(2) { flex: 1; }
+.reminder-switch strong { display: block; font-size: 14px; font-weight: 500; }
+.reminder-switch small { display: block; color: var(--muted); margin-top: 5px; font-size: 11px; }
+.reminder-switch .toggle-track { width: 33px; height: 19px; padding: 3px; }
+.reminder-switch .toggle-track > span { width: 11px; height: 11px; }
+.reminder-switch.enabled .toggle-track > span { transform: translateX(14px); }
+.reminder-switch-icon { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; background: var(--surface-alt); }
+.reminder-hint { font-size: 11px; color: var(--muted); line-height: 1.8; margin-top: 10px; }
+.reminder-inbox { margin-top: 24px; border: var(--border-width) solid var(--border); background: var(--accent-wash); overflow: hidden; }
+.reminder-inbox > header { display: flex; align-items: center; gap: 12px; padding: 7px 18px; border-bottom: 1px solid var(--line); }
+.reminder-inbox > header > div { flex: 1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.reminder-inbox strong { font-size: 14px; font-weight: 500; }
+.reminder-inbox > header > div > span { color: var(--muted); font-size: 12px; }
+.reminder-inbox-list { max-height: 250px; overflow-y: auto; }
+.reminder-alert { display: flex; align-items: center; gap: 15px; padding: 7px 12px 7px 20px; border-bottom: 1px solid var(--line); }
+.reminder-alert:last-child { border: 0; }
+.reminder-alert > .eyebrow { font-size: 9px; }
+.reminder-alert > div { flex: 1; min-width: 0; }
+.reminder-alert strong { display: block; overflow-wrap: anywhere; }
+.reminder-alert time { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-top: 6px; }
+.dump-capture { display: flex; align-items: center; gap: 12px; background: var(--surface); border: var(--border-width) solid var(--border); box-shadow: var(--shadow); padding: 12px 14px 12px 22px; }
+.capture-icon { display: flex; align-items: center; color: var(--muted); }
+.dump-capture input { background: transparent; border: 0; min-width: 0; font-size: 17px; min-height: 56px; padding: 10px 0; }
+.dump-capture button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-size: 13px; font-weight: 500; min-height: 52px; min-width: 52px; padding: 12px 19px; background: var(--accent); color: var(--accent-ink); border: var(--border-width) solid var(--border); }
+.capture-caption { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 9px; color: var(--muted); margin: 15px 2px 35px; gap: 15px; line-height: 1.7; }
+.capture-caption > span:last-child { white-space: nowrap; }
+.dump-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; }
+.dump-inbox { min-width: 0; }
+.dump-card-list { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
+.dump-card { min-width: 0; border: var(--border-width) solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+.dump-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); padding: 18px 20px 0; }
+.dump-card-meta > span:first-child { display: flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 10px; }
+.dump-card-meta .eyebrow { font-size: 8px; }
+.dump-card > h3 { padding: 18px 20px 23px; font-size: 21px; font-weight: 500; letter-spacing: -.5px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.dump-card h3 > a,.graveyard-card h3 > a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+.dump-actions { display: flex; border-top: 1px solid var(--line); padding: 0 10px; }
+.dump-actions > button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 53px; flex: 1; font-size: 12px; padding: 8px 5px; }
+.dump-actions > button:hover,.dump-actions > button[aria-expanded="true"] { background: var(--accent-wash); }
+.dump-actions > .bury-action { color: var(--muted); }
+.inline-triage { overflow: hidden; border-top: 1px dashed var(--line); background: var(--bg); }
+.inline-triage-inner { padding: 2px 20px 20px; }
+.inline-triage-inner > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.inline-triage .eyebrow { color: var(--muted); font-size: 8px; }
+.inline-triage .form-pills > button { flex: 1; }
+.dump-fieldnote { background: var(--orange-paper); padding: 27px; border: var(--border-width) solid var(--border); position: sticky; top: 115px; overflow: hidden; }
+.dump-fieldnote > .eyebrow { display: block; font-size: 8px; }
+.dump-fieldnote h2 { margin-top: 45px; font-size: 30px; line-height: 1.15; letter-spacing: -1px; }
+.dump-fieldnote p { font-size: 14px; line-height: 1.9; margin: 20px 0 28px; }
+.fieldnote-spark { position: absolute; right: 20px; top: 35px; color: var(--accent); font-size: 57px; transform: rotate(10deg); }
+.dump-empty { border: 1px dashed var(--line); text-align: center; padding: 55px 30px; background: var(--surface); }
+.dump-empty svg { color: var(--muted); margin: 0 auto 22px; }
+.dump-empty h3 { font-size: 22px; font-weight: 500; letter-spacing: -.6px; }
+.dump-empty p { font-size: 14px; color: var(--muted); max-width: 320px; line-height: 1.8; margin: 13px auto 0; }
+.graveyard-section { margin-top: 42px; border-top: var(--border-width) solid var(--border); border-bottom: 1px solid var(--line); }
+.graveyard-heading { display: flex; align-items: center; width: 100%; min-height: 102px; padding: 18px 0; gap: 16px; text-align: left; }
+.graveyard-symbol { display: flex; align-items: center; justify-content: center; height: 48px; width: 48px; background: var(--surface-alt); border: 1px solid var(--line); }
+.graveyard-heading > span:nth-child(2) { flex: 1; }
+.graveyard-heading .eyebrow { color: var(--muted); font-size: 8px; display: block; margin-bottom: 7px; }
+.graveyard-heading strong { font-size: 23px; font-weight: 500; letter-spacing: -.7px; }
+.graveyard-chevron { transition: transform .2s; }
+.graveyard-chevron.open { transform: rotate(180deg); }
+.graveyard-content { overflow: hidden; }
+.graveyard-intro { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 0 0 22px; }
+.graveyard-card { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px; border: 1px dashed var(--line); background: var(--surface-alt); margin-bottom: 16px; }
+.graveyard-card > div:first-child { min-width: 0; }
+.abandoned-badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; border: 1px dashed var(--muted); color: var(--muted); padding: 5px 7px; }
+.graveyard-card h3 { margin-top: 13px; font-size: 18px; color: var(--muted); font-weight: 500; line-height: 1.6; overflow-wrap: anywhere; }
+.buried-date { color: var(--muted); display: block; font-family: var(--font-mono); font-size: 9px; margin-top: 9px; }
+.graveyard-actions { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+.graveyard-actions > button { font-size: 12px; }
+.graveyard-actions .clear-forever { color: var(--muted); }
+.graveyard-actions .clear-forever:hover { color: #d3442f; }
+.graveyard-empty { display: flex; gap: 15px; align-items: center; color: var(--muted); font-size: 13px; line-height: 1.8; padding: 10px 0 25px; }
+.dump-footer { display: flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 9px; color: var(--muted); margin-top: 25px; line-height: 1.8; }
+.schedule-task-title { border-left: 3px solid var(--accent); font-size: 19px; padding: 4px 0 4px 16px; line-height: 1.6; margin-bottom: 25px; overflow-wrap: anywhere; }
+.schedule-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 22px; }
+.schedule-shortcuts .form-pill { flex: 1; padding: 8px; font-size: 11px; }
+.danger-button { color: #fff; background: #b53b25; border-color: var(--border); }
+.danger-button:hover { background: #96321f; }
+.journal-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+.memory-entry { padding-inline: 20px; margin-top: 20px; background: var(--accent-wash); border: 1px solid var(--line); }
+.memory-entry > h3 { font-size: 22px; letter-spacing: -.6px; font-weight: 500; margin-top: 18px; }
+.memory-entry > p { white-space: pre-wrap; }
+.memory-footnote { font-family: var(--font-mono); display: block; color: var(--muted); font-size: 9px; margin-top: 20px; line-height: 1.7; }
+.journey-empty { margin-top: 25px; }
+.habit-card h3 { overflow-wrap: anywhere; }
+[data-theme="terminal"] .calendar-day.selected { box-shadow: none; }
+[data-theme="terminal"] .calendar-day.is-today:not(.selected) { border-color: #6a8233; }
+[data-theme="terminal"] .capsule-card.ready { border-color: #6a8233; }
+[data-theme="terminal"] .capsule-card.sealed { border-color: var(--border); }
+[data-theme="terminal"] .agenda-header .count-label { border-color: #536338; }
+[data-theme="terminal"] .layer-filters > .selected,[data-theme="terminal"] .form-pill.selected { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+[data-theme="terminal"] .dot-capsule { background: #d1a867; }
+[data-theme="terminal"] .entry-types > button.selected { border-color: #6a8233; }
+@media (max-width: 1100px) { .calendar-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; } .calendar-panel { padding: 18px; } .calendar-navigation { flex-wrap: wrap; gap: 12px; } .calendar-navigation-actions { margin-left: auto; } .calendar-view-row { flex-wrap: wrap; } .calendar-legend { gap: 10px; } .calendar-day { min-height: 55px; } .capsule-shelf-grid { grid-template-columns: 1fr; } .graveyard-card { align-items: start; } .graveyard-actions { flex-direction: column; gap: 2px; align-items: stretch; } .dump-layout { grid-template-columns: minmax(0, 1fr) 230px; gap: 25px; } .dump-fieldnote { padding: 22px; } .dump-fieldnote h2 { font-size: 27px; } .dump-actions > button { font-size: 11px; gap: 5px; } }
+@media (max-width: 760px) { .planner-page,.dump-page { padding-top: 32px; } .tab-intro { margin-bottom: 27px; gap: 10px; } .tab-intro h1 { font-size: 49px; letter-spacing: -2.5px; } .tab-intro .eyebrow { font-size: 8px; } .tab-intro > div > p:last-child { font-size: 13px; max-width: 300px; } .tab-intro-art { width: 90px; margin-right: 10px; } .tab-intro-art > svg { width: 55px; height: 55px; } .tab-intro-art > span { font-size: 6px; letter-spacing: 1px; } .planner-toolbar { align-items: stretch; flex-wrap: wrap; gap: 12px; margin-bottom: 23px; } .layer-filters { flex: 1; } .layer-filters > button { padding-inline: 13px; font-size: 12px; } .add-plan { min-width: 120px; font-size: 12px; padding: 10px 13px; } .calendar-layout { grid-template-columns: 1fr; gap: 28px; } .calendar-main { display: contents; } .calendar-panel { order: 0; } .agenda-panel { order: 1; } .capsule-shelf { order: 2; margin-top: 3px; } .calendar-navigation { flex-wrap: nowrap; } .calendar-view-row { flex-wrap: nowrap; } .calendar-day { min-height: 65px; } .capsule-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .capsule-card { padding: 20px 16px; } .capsule-shelf .section-heading .eyebrow { font-size: 7px; } .capsule-shelf h2 { font-size: 22px; } .agenda-entry h3 { font-size: 18px; } .agenda-list { padding-inline: 20px; } .dump-capture { padding: 10px 10px 10px 15px; gap: 10px; } .dump-capture input { font-size: 14px; } .dump-capture button { padding: 10px 14px; } .dump-capture button > span { display: none; } .capture-caption { font-size: 7px; margin-bottom: 30px; } .dump-layout { grid-template-columns: 1fr; gap: 0; } .dump-fieldnote { display: none; } .dump-card > h3 { font-size: 20px; } .dump-actions > button { font-size: 12px; } .graveyard-card { align-items: start; gap: 16px; } .graveyard-actions { flex-shrink: 0; } .graveyard-heading strong { font-size: 22px; } .dump-footer { font-size: 8px; } .reminder-inbox > header { padding-inline: 12px; gap: 8px; } .reminder-inbox > header > div { gap: 3px; flex-direction: column; } .reminder-inbox > header > div > span { font-size: 10px; } .reminder-inbox .text-button { font-size: 10px; } .reminder-alert { gap: 10px; padding-left: 12px; } .reminder-alert > .eyebrow { font-size: 8px; } .reminder-alert strong { font-size: 13px; } }
+@media (max-width: 450px) { .tab-intro-art { display: none; } .tab-intro h1 { font-size: 48px; } .tab-intro > div > p:last-child { max-width: none; } .planner-toolbar { gap: 12px; } .layer-filters { width: 100%; flex: auto; } .layer-filters > button { flex: 1; padding-inline: 10px; } .add-plan { width: 100%; } .calendar-panel { padding: 15px 10px; } .calendar-navigation { padding-inline: 3px; gap: 4px; } .calendar-navigation .eyebrow { font-size: 7px; } .calendar-navigation h2 { font-size: 22px; } .calendar-navigation-actions .icon-button { width: 31px; } .calendar-today { font-size: 11px; padding: 8px; } .calendar-view-row { padding-top: 12px; margin-top: 17px; gap: 8px; } .calendar-legend { gap: 8px; font-size: 8px; } .calendar-legend > span { gap: 3px; } .calendar-legend i { width: 5px; height: 5px; } .view-toggle > button { font-size: 9px; padding-inline: 7px; } .calendar-week-row { gap: 3px; margin-bottom: 3px; } .calendar-day { min-height: 57px; font-size: 15px; } .weekday-row { font-size: 9px; } .calendar-footnote { font-size: 8px; } .capsule-shelf-grid { grid-template-columns: 1fr; } .capsule-shelf h2 { font-size: 22px; } .capsule-shelf .text-button { font-size: 11px; } .capsule-shelf .section-heading .eyebrow { font-size: 7px; letter-spacing: .5px; } .dump-capture { gap: 8px; } .dump-capture input { font-size: 12px; } .dump-capture .capture-icon > svg { width: 18px; } .capture-caption > span:last-child { display: none; } .dump-card-meta { padding: 16px 16px 0; gap: 8px; } .dump-card-meta .eyebrow { font-size: 6px; letter-spacing: .5px; } .dump-card-meta > span:first-child { font-size: 9px; } .dump-card > h3 { padding: 17px 16px 20px; font-size: 19px; } .dump-actions { padding-inline: 3px; } .dump-actions > button { font-size: 10px; gap: 4px; padding-inline: 3px; } .dump-actions svg { width: 14px; } .inline-triage-inner { padding-inline: 15px; } .inline-triage .form-pill { font-size: 11px; padding-inline: 10px; } .graveyard-heading { gap: 12px; } .graveyard-heading strong { font-size: 20px; } .graveyard-heading .eyebrow { font-size: 7px; } .graveyard-symbol { width: 40px; height: 44px; } .graveyard-card { flex-direction: column; padding: 18px; } .graveyard-actions { flex-direction: row; width: 100%; gap: 14px; align-items: center; } .graveyard-actions > button { font-size: 10px; gap: 6px; } .graveyard-actions .button { padding-inline: 11px; } .graveyard-actions .clear-forever { margin-left: auto; } .entry-types > button { font-size: 10px; padding: 8px 4px; } .form-fields { gap: 10px; } .form-fields input { padding-inline: 9px; font-size: 14px; } .reminder-switch small { font-size: 10px; line-height: 1.6; } .reminder-hint { font-size: 10px; } .memory-entry { padding-inline: 14px; } .memory-entry .journal-meta { flex-wrap: wrap; } }
+@media (max-width: 359px) { .tab-intro h1 { font-size: 43px; } .calendar-navigation h2 { font-size: 20px; } .calendar-navigation .eyebrow { font-size: 6px; } .calendar-navigation-actions .icon-button { width: 26px; } .calendar-legend { font-size: 7px; gap: 6px; } .view-toggle > button { font-size: 8px; padding-inline: 6px; } .dump-actions > button { flex-direction: column; gap: 4px; font-size: 9px; min-height: 60px; } .dump-capture { gap: 6px; padding-left: 10px; } .capture-icon { display: none; } .graveyard-actions { flex-direction: column; align-items: stretch; gap: 0; } .graveyard-actions .clear-forever { margin-left: 0; justify-content: center; } }

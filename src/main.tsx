@@ -1,0 +1,17 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import '@fontsource/space-grotesk/latin-400.css'
+import '@fontsource/space-grotesk/latin-500.css'
+import '@fontsource/space-grotesk/latin-600.css'
+import '@fontsource/space-grotesk/latin-700.css'
+import '@fontsource/jetbrains-mono/latin-400.css'
+import '@fontsource/jetbrains-mono/latin-500.css'
+import './styles.css'
+import './planner.css'
+import './journey.css'
+import './quick-add.css'
+import App from './App'
+import UpdatePrompt from './components/UpdatePrompt'
+import { AppProvider } from './context/AppContext'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><AppProvider><UpdatePrompt><App /></UpdatePrompt></AppProvider></React.StrictMode>)

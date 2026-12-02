@@ -1,0 +1,231 @@
+.journey-page { --ring-clean:#4e8267; padding-top:42px; }
+.journey-intro { margin-bottom:36px; }
+.journey-intro h1 { font-size:clamp(42px,4.6vw,62px); }
+.journey-top-stats { display:flex; gap:30px; align-self:flex-end; padding-bottom:9px; }
+.journey-top-stats > div { border-top:2px solid var(--ink); padding-top:12px; min-width:90px; }
+.journey-top-stats strong { display:block; font-size:42px; font-weight:500; line-height:1; letter-spacing:-2px; }
+.journey-top-stats span { display:block; color:var(--muted); font:8px var(--font-mono); letter-spacing:.8px; margin-top:10px; }
+.journey-summary,.journey-map { border:var(--border-width) solid var(--border); background:var(--surface); box-shadow:var(--shadow); }
+.journey-summary-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:23px 27px; border-bottom:1px solid var(--line); }
+.journey-summary-heading .eyebrow { font-size:8px; color:var(--muted); margin-bottom:7px; }
+.journey-summary-heading h2 { font-size:25px; }
+.journey-scope,.trail-filters { display:flex; gap:3px; background:var(--bg); padding:3px; border:1px solid var(--line); flex-shrink:0; }
+.journey-scope > button { min-height:48px; min-width:62px; padding:8px 12px; font-size:11px; color:var(--muted); }
+.journey-scope > .selected,.trail-filters > .selected { background:var(--ink); color:var(--bg); }
+.journey-summary-content,.journey-insights { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.journey-rings { padding:22px 24px 18px; border-right:1px solid var(--line); min-width:0; }
+.rings-and-key { display:flex; align-items:center; gap:15px; }
+.rings-svg { width:47%; max-width:224px; min-width:130px; flex-shrink:0; overflow:visible; }
+.ring-track { stroke:var(--surface-alt); }
+.build-ring .ring-progress { stroke:var(--accent); }
+.clean-ring .ring-progress { stroke:var(--ring-clean); }
+.task-ring .ring-progress { stroke:var(--ink); }
+.ring-center-value { fill:var(--ink); font:500 34px var(--font-sans); letter-spacing:-2px; }
+.ring-center-percent { font-size:19px; letter-spacing:0; }
+.ring-center-label { fill:var(--muted); font:7px var(--font-mono); letter-spacing:.8px; }
+.ring-key { flex:1; min-width:0; }
+.ring-key-item { width:100%; padding:8px 11px; text-align:left; min-height:68px; border-left:2px solid transparent; margin-block:3px; }
+.ring-key-item:hover,.ring-key-item.selected { background:var(--bg); }
+.ring-key-item.selected { border-left-color:var(--accent); }
+.ring-key-item.clean-ring.selected { border-left-color:var(--ring-clean); }
+.ring-key-item.task-ring.selected { border-left-color:var(--ink); }
+.ring-key-line { display:flex; align-items:center; gap:5px; color:var(--muted); font:8px var(--font-mono); letter-spacing:.6px; }
+.build-ring .ring-key-line svg { color:var(--accent); }
+.clean-ring .ring-key-line svg { color:var(--ring-clean); }
+.ring-key-value { display:flex; align-items:baseline; flex-wrap:wrap; gap:7px; margin-top:5px; font-size:21px; letter-spacing:-.6px; line-height:1.25; }
+.ring-key-value small { font:8px var(--font-mono); color:var(--muted); letter-spacing:0; }
+.ring-explanation { display:flex; align-items:start; gap:6px; margin-top:15px; min-height:35px; font-size:10px; color:var(--muted); line-height:1.7; }
+.ring-explanation > svg { margin-top:3px; }
+.momentum-wave { min-width:0; padding:25px 25px 18px; }
+.wave-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+.wave-heading .eyebrow { font-size:8px; color:var(--muted); }
+.wave-heading h3 { font-size:18px; font-weight:500; letter-spacing:-.5px; margin-top:7px; }
+.wave-total { display:flex; flex-direction:column; align-items:flex-end; }
+.wave-total > strong { font-size:29px; font-weight:500; line-height:1; letter-spacing:-1px; }
+.wave-total > span { font:7px var(--font-mono); color:var(--muted); letter-spacing:.5px; margin-top:5px; white-space:nowrap; }
+.wave-readout { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:5px 14px; border-bottom:1px solid var(--line); margin-top:22px; padding-bottom:10px; }
+.wave-readout > strong { font-size:12px; font-weight:500; }
+.wave-readout > span { color:var(--muted); font:10px var(--font-mono); }
+.wave-readout i { font-style:normal; margin-inline:5px; color:var(--accent); }
+.wave-svg { display:block; width:100%; overflow:visible; margin-top:13px; }
+.wave-svg text { fill:var(--muted); font:9px var(--font-mono); }
+.wave-grid-line { stroke:var(--line); stroke-dasharray:3 5; stroke-width:1; }
+.wave-area { fill:var(--accent); opacity:.11; }
+.wave-line { stroke:var(--accent); stroke-width:3; stroke-linecap:round; }
+.wave-cursor { stroke:var(--ink); opacity:.22; stroke-width:1; stroke-dasharray:3 4; }
+.wave-point { cursor:pointer; }
+.wave-point-dot { fill:var(--surface); stroke:var(--accent); stroke-width:2; }
+.wave-point.selected .wave-point-dot { fill:var(--ink); stroke:var(--surface); stroke-width:3; }
+.wave-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin-inline:10px; gap:2px; }
+.wave-days > button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:48px; font:9px var(--font-mono); color:var(--muted); border-top:2px solid transparent; }
+.wave-days > button > span { font-size:11px; }
+.wave-days > button.selected { color:var(--ink); border-top-color:var(--accent); background:var(--accent-wash); }
+.wave-footnote,.insight-footnote { color:var(--muted); font-size:10px; line-height:1.7; }
+.wave-footnote { margin-top:11px; }
+.journey-insights { gap:25px; margin-top:28px; }
+.journey-insight { min-width:0; padding:23px 25px 18px; background:var(--surface); border:var(--border-width) solid var(--border); }
+.insight-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); }
+.insight-heading .eyebrow { font-size:8px; }
+.journey-insight > h2 { font-size:24px; margin-top:12px; }
+.journey-insight > p:not(.insight-footnote) { font-size:13px; color:var(--muted); line-height:1.8; margin-top:8px; }
+.priority-balance-bar { display:flex; height:20px; gap:3px; border:1px solid var(--border); background:var(--bg); padding:3px; margin-top:25px; }
+.priority-balance-bar.empty { background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,var(--surface-alt) 6px,var(--surface-alt) 7px); }
+.priority-segment { display:block; background:var(--priority-color); }
+.priority-balance-key { display:grid; grid-template-columns:repeat(3,1fr); margin-top:16px; }
+.priority-balance-key > div { padding-right:10px; }
+.priority-balance-key > div + div { border-left:1px solid var(--line); padding-left:20px; }
+.priority-balance-key > div > span:first-child { display:flex; align-items:center; gap:6px; font-size:12px; }
+.priority-balance-key strong { display:block; font:28px var(--font-mono); margin-top:10px; letter-spacing:-1px; }
+.priority-balance-key strong small { font-size:12px; color:var(--muted); }
+.priority-balance-key > div > span:last-child { font:10px var(--font-mono); color:var(--muted); }
+.insight-footnote { padding-top:17px; margin-top:20px; border-top:1px solid var(--line); }
+.top-trigger > strong { font-size:14px; font-weight:500; color:var(--ink); }
+.trigger-breakdown { margin-top:20px; min-height:63px; }
+.trigger-breakdown-row { display:flex; gap:14px; align-items:center; margin-top:12px; font-size:11px; }
+.trigger-breakdown-row > span:first-child { width:80px; min-width:0; overflow-wrap:anywhere; }
+.trigger-breakdown-row > div { flex:1; height:5px; background:var(--surface-alt); }
+.trigger-breakdown-row > div > span { display:block; height:100%; background:var(--accent); }
+.trigger-breakdown-row > span:last-child { width:30px; font:10px var(--font-mono); color:var(--muted); text-align:right; }
+.trigger-empty { display:flex; align-items:center; gap:15px; color:var(--muted); font-size:12px; line-height:1.8; padding:4px 0; }
+.trigger-empty > svg { color:var(--ring-clean); }
+.clean-record { display:flex; align-items:center; justify-content:space-between; gap:15px; padding-top:15px; margin-top:17px; border-top:1px dashed var(--line); }
+.clean-record > span { display:inline-flex; align-items:center; gap:6px; font-size:11px; }
+.clean-record > span > svg { color:var(--accent); }
+.clean-record > strong { font:22px var(--font-mono); }
+.clean-record > strong > span { font-size:10px; color:var(--muted); }
+.journey-trail-section { margin-top:43px; }
+.trail-section-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:23px; }
+.trail-section-heading .eyebrow { font-size:9px; color:var(--muted); margin-bottom:8px; }
+.trail-section-heading h2 { font-size:29px; }
+.trail-section-heading > div > p:last-child { color:var(--muted); font-size:12px; margin-top:10px; line-height:1.7; }
+.trail-filters > button { min-height:48px; padding:10px 15px; font-size:11px; }
+.journey-flashback { display:flex; align-items:center; gap:18px; padding:22px 25px; border:var(--border-width) solid var(--border); background:var(--orange-paper); margin-bottom:25px; box-shadow:var(--shadow); }
+.flashback-icon { display:flex; align-items:center; justify-content:center; width:53px; height:53px; flex-shrink:0; border:1px solid var(--ink); border-radius:50%; }
+.flashback-copy { flex:1; min-width:0; }
+.flashback-meta { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.flashback-meta .eyebrow { font-size:9px; }
+.flashback-meta > span:last-child { font:9px var(--font-mono); padding:3px 5px; background:#1212120c; border:1px solid #12121240; }
+.flashback-copy > h3 { margin-top:9px; font-size:18px; font-weight:500; letter-spacing:-.4px; }
+.flashback-copy > p { font-size:13px; line-height:1.7; margin-top:5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+.flashback-actions { display:flex; flex-direction:column; align-items:flex-end; }
+.flashback-actions > div { display:flex; align-items:center; gap:1px; font:9px var(--font-mono); }
+.flashback-actions .text-button { font-size:11px; white-space:nowrap; }
+.flashback-actions .icon-button { width:38px; }
+.journey-map-layout { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:28px; align-items:start; }
+.journey-map { min-width:0; padding:18px 23px 0 15px; }
+.trail-map-meta { display:flex; justify-content:space-between; gap:15px; color:var(--muted); font:9px var(--font-mono); border-bottom:1px solid var(--line); padding:0 0 15px 9px; }
+.trail-map-meta > span { display:inline-flex; align-items:center; gap:7px; }
+.trail-map-meta i { display:inline-block; width:6px; height:6px; background:var(--accent); border:1px solid var(--ink); border-radius:50%; }
+.journey-trail { margin-top:16px; }
+.trail-stop { display:grid; grid-template-columns:92px minmax(0,1fr); width:100%; height:164px; text-align:left; position:relative; }
+.trail-rail { display:block; width:92px; height:164px; position:relative; }
+.trail-rail > svg { display:block; width:100%; height:100%; position:absolute; inset:0; overflow:visible; }
+.trail-rail path { stroke:var(--ink); stroke-width:2; stroke-linecap:round; }
+.trail-node { position:absolute; display:flex; align-items:center; justify-content:center; top:32px; width:34px; height:34px; transform:translate(-50%,-50%); background:var(--surface); border:var(--border-width) solid var(--border); border-radius:50%; }
+.milestone-stop .trail-node { background:var(--accent); color:var(--accent-ink); box-shadow:3px 3px 0 var(--ink); }
+.today-stop:not(.milestone-stop) .trail-node { border-color:var(--accent); color:var(--accent); }
+.trail-stop-card { display:flex; flex-direction:column; justify-content:center; align-self:center; gap:9px; padding:16px 18px; min-width:0; height:140px; border:1px solid var(--line); background:var(--bg); }
+.trail-stop:hover .trail-stop-card { background:var(--accent-wash); border-color:var(--border); }
+.trail-stop:active { transform:none !important; }
+.milestone-stop .trail-stop-card { border-color:var(--border); }
+.trail-stop-meta { display:flex; justify-content:space-between; align-items:center; gap:9px; font:8px var(--font-mono); color:var(--muted); }
+.trail-stop-meta > svg { color:var(--accent); }
+.today-tag { color:var(--ink); border:1px solid var(--line); font-size:7px; padding:2px 4px; }
+.trail-stop-title { font-size:19px; font-weight:500; letter-spacing:-.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+.trail-stop-caption { color:var(--muted); font-size:11px; line-height:1.5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.trail-stop-counts { display:flex; align-items:center; gap:12px; color:var(--muted); font:8px var(--font-mono); }
+.trail-stop-counts > span { display:inline-flex; gap:4px; align-items:center; }
+.trail-stop-counts > svg { margin-left:auto; color:var(--ink); }
+.trail-map-footer { display:flex; align-items:center; justify-content:space-between; gap:15px; font:8px/1.8 var(--font-mono); color:var(--muted); padding:15px 0; margin-top:3px; border-top:1px solid var(--line); }
+.trail-map-footer > span:last-child { display:flex; align-items:center; gap:5px; }
+.trail-load-more { margin:10px 0 20px 92px; max-width:calc(100% - 92px); font-size:12px; }
+.journey-map-note { position:sticky; top:115px; background:var(--orange-paper); border:var(--border-width) solid var(--border); padding:26px 23px 35px; overflow:hidden; }
+.journey-map-note > svg { color:var(--ink); margin-bottom:22px; }
+.journey-map-note > .eyebrow { font-size:8px; margin-bottom:12px; }
+.journey-map-note > h3 { font-size:30px; letter-spacing:-1px; line-height:1.15; font-weight:500; }
+.journey-map-note > p:not(.eyebrow) { font-size:13px; line-height:1.8; margin-top:19px; }
+.map-note-key { border-top:1px solid #12121240; margin-top:25px; padding-top:20px; display:flex; flex-direction:column; gap:13px; }
+.map-note-key > span { display:flex; align-items:center; gap:7px; font-size:10px; }
+.milestone-key-dot,.day-key-dot { width:12px; height:12px; border:1px solid var(--ink); border-radius:50%; display:inline-block; flex-shrink:0; }
+.milestone-key-dot { background:var(--accent); }
+.day-key-dot { background:var(--surface); }
+.map-note-asterisk { position:absolute; right:-4px; top:0; font-size:84px; color:var(--accent); transform:rotate(12deg); }
+.journey-backup { display:flex; align-items:center; gap:19px; margin-top:35px; padding:24px; border:var(--border-width) solid var(--border); background:var(--surface); }
+.backup-emblem { display:flex; align-items:center; justify-content:center; width:47px; height:47px; border:1px solid var(--line); background:var(--surface-alt); flex-shrink:0; }
+.journey-backup > div:nth-child(2) { flex:1; }
+.journey-backup .eyebrow { color:var(--muted); font-size:8px; margin-bottom:5px; }
+.journey-backup h2 { font-size:20px; letter-spacing:-.7px; }
+.journey-backup p:last-child { color:var(--muted); font-size:11px; margin-top:7px; line-height:1.7; }
+.journey-backup-actions { display:flex; gap:10px; }
+.journey-backup-actions .button { font-size:11px; padding:10px 14px; }
+.journey-bottom-note { display:flex; align-items:center; justify-content:space-between; gap:15px; padding-top:23px; font:7px var(--font-mono); letter-spacing:.7px; color:var(--muted); }
+.journey-bottom-note > svg { color:var(--accent); }
+.day-detail-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.day-detail-summary > div { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:18px 5px; background:var(--surface); border:1px solid var(--line); }
+.day-detail-summary > div > svg { color:var(--accent); }
+.day-detail-summary strong { font-weight:500; font-size:20px; text-align:center; line-height:1.5; overflow-wrap:anywhere; }
+.day-detail-summary span { text-align:center; font:7px/1.7 var(--font-mono); color:var(--muted); }
+.detail-milestones { margin-top:23px; border:1px solid var(--line); background:var(--accent-wash); }
+.detail-milestones > div { display:flex; align-items:start; gap:12px; padding:15px; }
+.detail-milestones > div + div { border-top:1px solid var(--line); }
+.detail-milestones > div > svg { color:var(--accent); margin-top:2px; }
+.detail-milestones strong { font-size:14px; font-weight:500; }
+.detail-milestones p { color:var(--muted); font-size:11px; line-height:1.8; margin-top:5px; }
+.day-reflection,.day-snapshots,.day-task-record { margin-top:27px; }
+.day-reflection > h3 { display:flex; align-items:center; gap:8px; }
+.day-reflection > p { font-size:19px; line-height:1.7; margin-top:15px; border-left:3px solid var(--accent); padding-left:16px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.day-snapshots > div { display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:1px solid var(--line); padding:13px 0; }
+.day-snapshots > div > span { font-size:13px; overflow-wrap:anywhere; }
+.day-snapshots > div > strong { font:13px var(--font-mono); white-space:nowrap; }
+.day-snapshots > p,.day-task-record > p { color:var(--muted); font-size:12px; line-height:1.8; margin-top:13px; }
+.day-task-record > div { display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding:13px 0; font-size:13px; }
+.day-task-record > div > span { flex:1; overflow-wrap:anywhere; }
+.detail-memory { margin-top:24px; border:1px dashed var(--border); background:var(--accent-wash); padding:19px; }
+.detail-memory .eyebrow { display:flex; align-items:center; gap:6px; font-size:8px; color:var(--muted); }
+.detail-memory > h3 { font-size:19px; font-weight:500; margin-top:14px; overflow-wrap:anywhere; }
+.detail-memory > p { font-size:16px; line-height:1.8; margin-top:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.day-detail-summary ~ .button:last-child { margin-top:27px; }
+.journey-import-file { display:flex; gap:14px; align-items:center; border:1px dashed var(--line); background:var(--surface); padding:19px; margin-bottom:20px; }
+.journey-import-file > div { min-width:0; }
+.journey-import-file strong { display:block; font-size:15px; overflow-wrap:anywhere; }
+.journey-import-file span { display:block; font:9px var(--font-mono); color:var(--muted); margin-top:8px; }
+.journey-import-error { border:1px solid #b53b25; background:var(--accent-wash); font-size:13px; padding:13px; line-height:1.8; }
+[data-theme="terminal"] .journey-page { --ring-clean:#83b49a; }
+[data-theme="terminal"] .journey-top-stats > div { border-color:var(--border); }
+[data-theme="terminal"] .journey-top-stats strong { font-family:var(--font-mono); }
+[data-theme="terminal"] .journey-scope > .selected,[data-theme="terminal"] .trail-filters > .selected { background:var(--accent); color:var(--accent-ink); }
+[data-theme="terminal"] .trail-rail path { stroke:#344336; stroke-width:1; }
+[data-theme="terminal"] .milestone-stop .trail-node { box-shadow:0 0 15px #b8ff0026; border-color:var(--accent); }
+[data-theme="terminal"] .milestone-stop .trail-stop-card,[data-theme="terminal"] .flashback-meta > span:last-child { border-color:#465637; }
+[data-theme="terminal"] .map-note-key { border-color:var(--border); }
+[data-theme="terminal"] .journey-map-note > svg { color:var(--accent); }
+@media(max-width:1100px) { .journey-top-stats{gap:20px}.journey-top-stats>div{min-width:72px}.journey-top-stats strong{font-size:36px}.journey-top-stats span{font-size:7px}.journey-rings{padding-inline:18px}.rings-and-key{gap:9px}.ring-key-item{padding-inline:9px}.ring-key-value{font-size:19px}.ring-key-line{font-size:7px}.momentum-wave{padding-inline:20px}.wave-heading h3{font-size:16px}.journey-map-layout{grid-template-columns:minmax(0,1fr) 235px;gap:23px}.journey-map-note{padding:23px 20px}.journey-map-note>h3{font-size:26px}.journey-backup{flex-wrap:wrap}.journey-backup-actions{margin-left:66px;width:calc(100% - 66px)}.journey-backup-actions .button{flex:1} }
+@media(max-width:850px) { .journey-summary-content{grid-template-columns:1fr}.journey-rings{border-right:0;border-bottom:1px solid var(--line);padding:25px}.rings-and-key{justify-content:center;gap:30px}.ring-key{max-width:240px}.rings-svg{width:210px}.ring-key-value{font-size:23px}.ring-key-line{font-size:9px}.ring-key-item{min-height:76px}.ring-key-value small{font-size:9px}.ring-explanation{max-width:450px;margin-inline:auto;font-size:11px}.momentum-wave{padding:25px}.wave-heading h3{font-size:20px}.wave-svg{max-height:200px}.journey-map-layout{grid-template-columns:1fr}.journey-map-note{display:none}.journey-insight{padding-inline:20px}.journey-insight>h2{font-size:21px} }
+@media(max-width:760px) { .journey-page{padding-top:32px}.journey-intro{flex-direction:column;gap:25px}.journey-intro h1{font-size:49px}.journey-top-stats{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;padding-bottom:0}.journey-top-stats>div{min-width:0}.journey-top-stats strong{font-size:32px}.journey-summary-heading{padding:21px;gap:10px}.journey-summary-heading h2{font-size:22px}.journey-summary-heading .eyebrow{font-size:7px}.journey-scope>button{min-width:52px;padding-inline:10px}.journey-insights{grid-template-columns:1fr;gap:18px;margin-top:23px}.journey-insight>h2{font-size:24px}.trail-section-heading{flex-direction:column;align-items:stretch;gap:18px}.trail-section-heading h2{font-size:27px}.trail-filters{align-self:start}.journey-flashback{padding:20px;flex-wrap:wrap;gap:14px}.flashback-icon{width:45px;height:45px}.flashback-actions{margin-left:59px;width:calc(100% - 59px);align-items:start;flex-direction:row;justify-content:space-between}.journey-map{padding-inline:12px}.journey-backup{margin-top:28px;padding:20px;gap:14px}.journey-backup h2{font-size:18px}.journey-backup-actions{margin-left:0;width:100%}.journey-backup-actions .button{font-size:10px;padding-inline:10px}.journey-bottom-note{font-size:6px;line-height:1.8} }
+@media(max-width:450px) { .journey-intro h1{font-size:44px;letter-spacing:-2.4px}.journey-summary-heading{flex-wrap:wrap;padding:20px 18px 16px}.journey-summary-heading h2{font-size:23px}.journey-scope{margin-top:3px}.journey-rings{padding:17px 15px}.rings-and-key{gap:10px}.rings-svg{width:46%;min-width:125px}.ring-key{max-width:none}.ring-key-item{min-height:72px;padding:8px}.ring-key-line{font-size:7px;gap:5px}.ring-key-value{font-size:20px;gap:4px}.ring-key-value small{font-size:8px}.ring-explanation{font-size:10px;margin-top:16px;min-height:37px}.momentum-wave{padding:23px 18px 18px}.wave-heading h3{font-size:18px}.wave-heading .eyebrow{font-size:7px}.wave-readout>span{font-size:9px}.wave-days{margin-inline:0}.wave-footnote{font-size:9px}.journey-insight{padding:21px 18px 17px}.insight-heading .eyebrow{font-size:7px}.journey-insight>h2{font-size:23px}.priority-balance-key>div+div{padding-left:15px}.priority-balance-key strong{font-size:25px}.trail-filters{width:100%}.trail-filters>button{flex:1;padding-inline:10px}.journey-flashback{padding:19px 16px;align-items:start}.flashback-icon{width:38px;height:38px}.flashback-icon svg{width:22px}.flashback-meta{gap:7px}.flashback-meta .eyebrow,.flashback-meta>span:last-child{font-size:8px}.flashback-copy>h3{font-size:17px}.flashback-copy>p{font-size:12px}.flashback-actions{margin-left:52px;width:calc(100% - 52px)}.journey-map{padding:16px 9px 0 5px}.trail-map-meta{font-size:8px;padding-left:6px;gap:8px}.trail-stop{grid-template-columns:66px minmax(0,1fr)}.trail-rail{width:66px}.trail-node{width:29px;height:29px}.trail-node svg{width:16px}.trail-stop-card{padding:13px 12px;gap:8px}.trail-stop-title{font-size:17px}.trail-stop-meta{font-size:7px;gap:5px}.trail-stop-caption{font-size:10px}.trail-stop-counts{gap:8px;font-size:7px}.trail-stop-counts>svg{width:12px}.trail-map-footer{font-size:7px;gap:7px;padding-inline:6px}.trail-load-more{margin-left:66px;max-width:calc(100% - 66px);font-size:10px;padding:10px}.journey-backup{padding:18px 15px;gap:12px}.backup-emblem{width:39px;height:42px}.journey-backup h2{font-size:18px}.journey-backup p:last-child{font-size:10px}.journey-backup-actions{flex-direction:column;gap:9px;margin-top:5px}.journey-backup-actions .button{font-size:12px;justify-content:flex-start}.journey-bottom-note>span:last-child{display:none}.day-detail-summary{gap:5px}.day-detail-summary strong{font-size:18px}.day-detail-summary span{font-size:6px}.day-reflection>p{font-size:18px}.journey-import-file{padding:14px}.journey-import-file strong{font-size:13px} }
+@media(max-width:359px) { .journey-intro h1{font-size:38px}.journey-top-stats{gap:18px}.rings-svg{width:44%;min-width:110px}.rings-and-key{gap:5px}.ring-key-item{padding-inline:6px}.ring-key-value{font-size:18px}.wave-heading h3{font-size:16px}.trail-stop{grid-template-columns:55px minmax(0,1fr)}.trail-rail{width:55px}.trail-stop-card{padding-inline:10px}.trail-stop-counts{gap:6px}.trail-stop-counts>span>svg{width:10px}.flashback-icon{display:none}.flashback-actions{margin-left:0;width:100%}.journey-backup h2{font-size:16px} }
+.journey-top-stats span,.journey-summary-heading .eyebrow,.wave-heading .eyebrow,.insight-heading .eyebrow,.journey-backup .eyebrow { font-size:10px;letter-spacing:.4px; }
+.ring-key-line { font-size:10px;letter-spacing:0; }
+.ring-key-value small { font-size:11px; }
+.ring-key-item { min-height:79px; }
+.ring-explanation,.wave-footnote,.insight-footnote { font-size:12px; }
+.wave-total > span { font-size:9px; }
+.wave-readout > span { font-size:11px; }
+.wave-days > button { font-size:11px; }
+.wave-svg text { font-size:16px; }
+.priority-balance-key > div > span:last-child { font-size:12px; }
+.trigger-breakdown-row,.clean-record > span { font-size:13px; }
+.trigger-breakdown-row > span:last-child,.clean-record > strong > span { font-size:12px; }
+.flashback-meta .eyebrow,.flashback-meta > span:last-child,.trail-stop-meta,.trail-map-meta { font-size:10px; }
+.trail-stop-caption { font-size:12px; }
+.trail-stop-counts { font-size:10px;gap:8px;flex-wrap:wrap;row-gap:3px; }
+.trail-stop-card { height:144px; }
+.trail-map-footer,.journey-bottom-note { font-size:9px;letter-spacing:0; }
+.day-detail-summary span { font-size:9px; }
+@media(max-width:450px) { .ring-key-line{font-size:9px}.ring-key-value small{font-size:10px}.wave-heading .eyebrow,.wave-total>span{font-size:8px}.wave-readout>span{font-size:10px}.trail-stop-meta{font-size:9px}.trail-stop-counts{font-size:9px}.flashback-meta .eyebrow,.flashback-meta>span:last-child{font-size:9px}.journey-top-stats span{font-size:9px}.journey-summary-heading .eyebrow,.insight-heading .eyebrow{font-size:9px} }
+@media(max-width:359px) { .ring-key-line{font-size:8px}.ring-key-value small{font-size:9px}.wave-heading h3{font-size:16px}.wave-readout>span{font-size:9px}.trail-stop-counts{font-size:8px}.trail-stop-counts>span:nth-child(3){display:none}.trail-map-footer{font-size:7px}.day-detail-summary span{font-size:8px} }
+.journey-backup-actions { flex-wrap:wrap; }
+.update-check-button { white-space:nowrap; }
+.update-check-spinning { animation:update-check-spin 1s linear infinite; }
+@keyframes update-check-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .update-check-spinning { animation:none; } }
