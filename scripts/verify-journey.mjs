@@ -1,3 +1,4 @@
+import { createSampleState } from './fixtures/legacy-demo.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import ts from 'typescript'
@@ -6,13 +7,17 @@ import { resolve } from 'node:path'
 
 const transpile = path => ts.transpileModule(readFileSync(path, 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText
 writeFileSync('qa-artifacts/journey.mjs', transpile('src/lib/journey.ts').replace("'../context/AppContext'", "'./state.mjs'"))
-const { createSampleState, checkHabitState, dayKey, shiftedDay, validateBackup } = await import(pathToFileURL(resolve('qa-artifacts/state.mjs')).href)
+const { checkHabitState, dayKey, shiftedDay, validateBackup } = await import(pathToFileURL(resolve('qa-artifacts/state.mjs')).href)
 const { deriveJourney, anniversaryDate, getOpenedMemories, wavePath } = await import(pathToFileURL(resolve('qa-artifacts/journey.mjs')).href)
 const sample = createSampleState(), today = dayKey(), now = new Date(`${today}T18:00:00`).getTime()
 const at = (offset, hour = '09:00') => new Date(`${shiftedDay(offset)}T${hour}:00`).toISOString()
 const empty = { ...sample, tasks: [], habits: [], events: [], dailyLogs: [], activityDates: [], memories: [] }
 const blank = deriveJourney(empty, now)
 assert.equal(blank.totalCompleted, 0)
+assert.equal(blank.milestoneCount, 0, 'An empty app must not award a milestone before the user starts')
+assert.equal(blank.activeDays, 0)
+assert.equal(blank.buildStreak, 0)
+assert.equal(blank.cleanStreak, 0)
 assert.equal(blank.weekStats.rate, 0)
 assert.equal(blank.wave.length, 7)
 assert.equal(blank.days.length, 1)

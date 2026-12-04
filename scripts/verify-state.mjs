@@ -1,3 +1,4 @@
+import { createSampleState } from './fixtures/legacy-demo.mjs'
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import ts from 'typescript'
@@ -8,8 +9,46 @@ mkdirSync('qa-artifacts', { recursive: true })
 const transpile = path => ts.transpileModule(readFileSync(path, 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX } }).outputText
 writeFileSync('qa-artifacts/notifications.mjs', transpile('src/lib/notifications.ts'))
 writeFileSync('qa-artifacts/state.mjs', transpile('src/context/AppContext.tsx').replace("'../lib/notifications'", "'./notifications.mjs'"))
-const { createSampleState, validateBackup, maintainState, dayKey, shiftedDay, comboFor, elapsedDays, scheduleTaskState, buryTaskState, convertDumpState, deleteBuriedTaskState, openCapsuleState, getDueReminders, checkRemindersState, rolloverTodayTasks } = await import(pathToFileURL(resolve('qa-artifacts/state.mjs')).href)
+const { createInitialState, removeDemoData, initialState, validateBackup, maintainState, dayKey, shiftedDay, comboFor, elapsedDays, scheduleTaskState, buryTaskState, convertDumpState, deleteBuriedTaskState, openCapsuleState, getDueReminders, checkRemindersState, rolloverTodayTasks } = await import(pathToFileURL(resolve('qa-artifacts/state.mjs')).href)
 const sample = createSampleState()
+const defaults = createInitialState()
+assert.equal(validateBackup(defaults), true)
+for (const key of ['tasks', 'habits', 'events', 'dailyLogs', 'activityDates', 'memories', 'reminderInbox']) assert.deepEqual(defaults[key], [], `Fresh ${key} must be empty`)
+assert.equal(defaults.theme, 'paper')
+assert.equal(defaults.ghostMode, false)
+assert.equal(defaults.dailyCapacity, 360)
+assert.equal(comboFor(defaults.tasks), 1)
+const sampleBeforeCleanup = structuredClone(sample)
+assert.deepEqual(removeDemoData(sample), defaults, 'Existing demo-only installs migrate to completely clean defaults')
+assert.deepEqual(sample, sampleBeforeCleanup, 'Cleanup must not mutate its input')
+assert.equal(removeDemoData(defaults), defaults, 'Cleanup runs once')
+const personalTask = { ...sample.tasks[0], id: 'personal-task', title: 'My actual work', status: 'completed', completedAt: new Date().toISOString() }
+const personalHabit = { ...sample.habits[0], id: 'personal-habit', title: 'My own habit', lastCheckInDate: dayKey() }
+const personalEvent = { ...sample.events[0], id: 'personal-event', title: 'My appointment' }
+const personalMemory = { id: 'personal-memory', title: 'My memory', message: 'My words', unlockDate: dayKey(), openedAt: new Date().toISOString() }
+const mixed = { ...sample, tasks: [...sample.tasks, personalTask], habits: [...sample.habits, personalHabit], events: [...sample.events, personalEvent], memories: [{ ...personalMemory, id: 'capsule' }, personalMemory], dailyLogs: [...sample.dailyLogs, { date: dayKey(), mood: 'good', reflectionNote: 'My real reflection', tasksCompleted: 1, streakSnapshot: { read: 7, 'personal-habit': 2 } }], reminderInbox: [{ id: 'demo-reminder', sourceId: 'proposal', kind: 'task', title: 'Demo', scheduledAt: personalTask.completedAt, receivedAt: personalTask.completedAt }, { id: 'real-reminder', sourceId: 'personal-event', kind: 'event', title: 'Mine', scheduledAt: personalTask.completedAt, receivedAt: personalTask.completedAt }] }
+const migrated = removeDemoData(mixed)
+assert.deepEqual(migrated.tasks, [personalTask])
+assert.deepEqual(migrated.habits, [personalHabit])
+assert.deepEqual(migrated.events, [personalEvent])
+assert.deepEqual(migrated.memories, [personalMemory])
+assert.deepEqual(migrated.activityDates, [dayKey()], 'The fake seven-day activity streak is removed')
+assert.equal(migrated.dailyLogs[0].reflectionNote, 'My real reflection')
+assert.deepEqual(migrated.dailyLogs[0].streakSnapshot, { 'personal-habit': 2 })
+assert.deepEqual(migrated.reminderInbox, [mixed.reminderInbox[1]])
+assert.equal(validateBackup(migrated), true)
+const finishedDemo = { ...mixed, tasks: mixed.tasks.map(t => t.id === 'proposal' ? { ...t, status: 'completed', completedAt: personalTask.completedAt } : t), dailyLogs: mixed.dailyLogs.map(l => l.reflectionNote === 'My real reflection' ? { ...l, tasksCompleted: 2 } : l) }
+assert.equal(removeDemoData(finishedDemo).dailyLogs[0].tasksCompleted, 1, 'Remove demo task completions from otherwise personal daily summaries')
+const personalOnly = { ...defaults, demoCleanupVersion: undefined, theme: 'terminal', tasks: [personalTask], activityDates: [dayKey()] }
+assert.deepEqual(removeDemoData(personalOnly), { ...personalOnly, demoCleanupVersion: 1 }, 'Unrelated saved data and preferences remain intact')
+assert.equal(validateBackup({ ...defaults, demoCleanupVersion: 2 }), false)
+const storageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+try {
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => JSON.stringify(sample) } })
+  assert.deepEqual(initialState(), defaults, 'The startup path cleans already-persisted demo data')
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => null } })
+  assert.deepEqual(initialState(), defaults, 'The first launch never seeds demo content')
+} finally { if (storageDescriptor) Object.defineProperty(globalThis, 'localStorage', storageDescriptor); else delete globalThis.localStorage }
 assert.equal(validateBackup(sample), true, 'Sample state must round-trip through backup validation')
 for (const corrupt of [null, {}, { ...sample, dailyCapacity: 0 }, { ...sample, theme: 'unknown' }, { ...sample, habits: [{ ...sample.habits[0], hp: 101 }] }, { ...sample, tasks: [{ ...sample.tasks[0], estimatedMinutes: 45 }] }, { ...sample, events: [{ ...sample.events[0], date: '2026-02-31' }] }, { ...sample, dailyLogs: [{ ...sample.dailyLogs[0], streakSnapshot: { read: -1 } }] }, { ...sample, tasks: [sample.tasks[0], sample.tasks[0]] }]) assert.equal(validateBackup(corrupt), false, 'Reject corrupt backups')
 const missed = { ...structuredClone(sample), lastDecayDate: shiftedDay(-4) }

@@ -66,7 +66,7 @@ export function deriveJourney(state: AppState, now = Date.now()): JourneyData {
   for (const key of byDate.keys()) consider(key)
   const startDate = evidenceDates.sort()[0]
   day(startDate).isStart = true
-  day(startDate).milestones.push({ id: 'day-one', title: 'A small beginning.', description: 'The first recorded page of your story.', kind: 'start' })
+  if (state.tasks.length || state.habits.length || state.activityDates.length || state.dailyLogs.length || getOpenedMemories(state, now).length) day(startDate).milestones.push({ id: 'day-one', title: 'A small beginning.', description: 'The first recorded page of your story.', kind: 'start' })
   if (!day(today).log) day(today).streakSnapshot = Object.fromEntries(state.habits.map(h => [h.id, h.currentStreak]))
   const days = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date))
   let totalCompleted = 0

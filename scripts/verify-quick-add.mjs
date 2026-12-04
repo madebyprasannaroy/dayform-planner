@@ -1,3 +1,4 @@
+import { createSampleState } from './fixtures/legacy-demo.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -6,7 +7,7 @@ import ts from 'typescript'
 
 const code = ts.transpileModule(readFileSync('src/lib/upNext.ts', 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText
 writeFileSync('qa-artifacts/up-next.mjs', code.replace("'../context/AppContext'", "'./state.mjs'"))
-const { createSampleState, dayKey, shiftedDay, addQuickTaskState, isValidQuickTask, completeEventState, validateBackup, getDueReminders } = await import(pathToFileURL(resolve('qa-artifacts/state.mjs')).href)
+const { dayKey, shiftedDay, addQuickTaskState, isValidQuickTask, completeEventState, validateBackup, getDueReminders } = await import(pathToFileURL(resolve('qa-artifacts/state.mjs')).href)
 const { getUpNext, widgetSnapshot, EMPTY_UP_NEXT, UP_NEXT_KEY, quickAddLaunch, deadlineText } = await import(pathToFileURL(resolve('qa-artifacts/up-next.mjs')).href)
 const sample = createSampleState(), today = dayKey(), tomorrow = shiftedDay(1)
 const timestamp = new Date(`${today}T08:00:00`).toISOString(), now = Date.parse(timestamp)

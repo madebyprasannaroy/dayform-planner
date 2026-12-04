@@ -142,7 +142,7 @@ Reminders are checked while Dayform is open and when you return. Browser notific
 
 ## Your data & backups
 
-- Saved app state lives under `dayform-state-v1` in localStorage. Sample content appears on the first load when no valid saved state exists.
+- Saved app state lives under `dayform-state-v1` in localStorage. New installs start empty, with zero progress, the Paper theme, Ghost Mode off, and a six-hour daily capacity. Older installs receive a one-time cleanup of the original demo items and their fake progress; personal records are preserved.
 - Use **Export Backup (.json)** in Journey or Settings to keep a copy. Import validates the file and asks before replacing current data.
 - Keep deploying to the same production domain: a different origin has separate browser storage. Clearing site data or uninstalling with data removal can erase local records.
 - Capsule messages are hidden by the interface until their unlock date; they are plain text in local storage and exported JSON, not encrypted secrets.

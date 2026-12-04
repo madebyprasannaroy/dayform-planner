@@ -14,32 +14,41 @@ export interface ReminderAlert { id: string; sourceId: string; kind: 'task' | 'e
 export interface FutureTaskInput { title: string; dueDate: string; priority: Priority; estimatedMinutes: Task['estimatedMinutes']; dueTime?: string; reminderEnabled: boolean }
 export type EventInput = Pick<CalendarEvent, 'title' | 'date' | 'time' | 'type' | 'message' | 'unlockDate' | 'reminderEnabled'>
 export interface DailyLog { date: string; mood: string; reflectionNote: string; tasksCompleted: number; streakSnapshot: Record<string, number> }
-export interface AppState { version: 1; theme: Theme; ghostMode: boolean; dailyCapacity: number; habits: Habit[]; tasks: Task[]; events: CalendarEvent[]; dailyLogs: DailyLog[]; activityDates: string[]; lastDecayDate: string; memories?: CapsuleMemory[]; reminderInbox?: ReminderAlert[] }
+export interface AppState { version: 1; demoCleanupVersion?: 1; theme: Theme; ghostMode: boolean; dailyCapacity: number; habits: Habit[]; tasks: Task[]; events: CalendarEvent[]; dailyLogs: DailyLog[]; activityDates: string[]; lastDecayDate: string; memories?: CapsuleMemory[]; reminderInbox?: ReminderAlert[] }
 
 export const dayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 export const shiftedDay = (offset: number, from = new Date()) => { const date = new Date(from); date.setDate(date.getDate() + offset); return dayKey(date) }
 export const elapsedDays = (from: string, to = dayKey()) => Math.max(0, Math.round((Date.parse(`${to.slice(0, 10)}T12:00:00Z`) - Date.parse(`${from.slice(0, 10)}T12:00:00Z`)) / 86400000))
 export const formatMinutes = (minutes: number) => minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h${minutes % 60 ? ` ${minutes % 60}m` : ''}`
 const STORAGE_KEY = 'dayform-state-v1'
-const stamp = (offset: number) => new Date(new Date(`${shiftedDay(offset)}T09:00:00`).getTime()).toISOString()
-export const createSampleState = (): AppState => ({
-  version: 1, theme: 'paper', ghostMode: false, dailyCapacity: 360, lastDecayDate: dayKey(), memories: [], reminderInbox: [],
-  activityDates: Array.from({ length: 7 }, (_, i) => shiftedDay(-i - 1)),
-  habits: [
-    { id: 'read', title: 'Read a few pages', type: 'build', hp: 80, currentStreak: 7, bestStreak: 12, slipLogs: [] },
-    { id: 'move', title: 'Move your body', type: 'build', hp: 60, currentStreak: 4, bestStreak: 9, slipLogs: [] },
-    { id: 'scroll', title: 'Skip the endless scroll', type: 'break', hp: 75, currentStreak: 3, bestStreak: 8, slipLogs: [] },
-  ],
-  tasks: [
-    { id: 'proposal', title: 'Finish the project proposal', priority: 'high', estimatedMinutes: 60, status: 'today', dueDate: dayKey(), createdAt: stamp(0), completedAt: null, linkedReward: 'A coffee from your favorite place. You earned it.' },
-    { id: 'walk', title: 'Get outside for a proper walk', priority: 'med', estimatedMinutes: 30, status: 'today', dueDate: dayKey(), createdAt: stamp(0), completedAt: null, linkedReward: '' },
-    { id: 'desk', title: 'Give the desk a fresh start', priority: 'low', estimatedMinutes: 15, status: 'today', dueDate: dayKey(), createdAt: stamp(-4), completedAt: null, linkedReward: 'Put on that album you saved.' },
-    { id: 'plan', title: 'Map out next week', priority: 'med', estimatedMinutes: 30, status: 'future', dueDate: shiftedDay(1), createdAt: stamp(0), completedAt: null, linkedReward: '' },
-    { id: 'idea', title: 'A tiny herb garden for the kitchen', priority: 'low', estimatedMinutes: 30, status: 'dump', dueDate: null, createdAt: stamp(-1), completedAt: null, linkedReward: '' },
-  ],
-  events: [{ id: 'review', title: 'A moment to reset', date: shiftedDay(2), time: '18:00', type: 'event', message: 'A quiet weekly review.', unlockDate: null }, { id: 'capsule', title: 'A note to future you', date: shiftedDay(7), time: '09:00', type: 'capsule', message: 'Keep choosing the small, good things.', unlockDate: shiftedDay(7) }],
-  dailyLogs: [{ date: shiftedDay(-1), mood: 'good', reflectionNote: 'A slow start, but I found my rhythm. Small steps still count.', tasksCompleted: 4, streakSnapshot: { read: 7, move: 4, scroll: 3 } }],
+export const createInitialState = (): AppState => ({
+  version: 1, demoCleanupVersion: 1, theme: 'paper', ghostMode: false, dailyCapacity: 360,
+  lastDecayDate: dayKey(), habits: [], tasks: [], events: [], dailyLogs: [], activityDates: [], memories: [], reminderInbox: [],
 })
+
+/** Remove only the old, fixed demo identities; keep personal records and earned progress. */
+export function removeDemoData(state: AppState): AppState {
+  if (state.demoCleanupVersion === 1) return state
+  const habitIds = new Set(['read', 'move', 'scroll'])
+  const taskIds = new Set(['proposal', 'walk', 'desk', 'plan', 'idea'])
+  const eventIds = new Set(['review', 'capsule'])
+  const demoReflection = 'A slow start, but I found my rhythm. Small steps still count.'
+  const hasDemo = state.habits.some(h => habitIds.has(h.id)) || state.tasks.some(t => taskIds.has(t.id)) || state.events.some(e => eventIds.has(e.id)) || state.dailyLogs.some(l => l.reflectionNote === demoReflection) || (state.memories ?? []).some(m => eventIds.has(m.id))
+  if (!hasDemo) return { ...state, demoCleanupVersion: 1 }
+  const tasks = state.tasks.filter(t => !taskIds.has(t.id))
+  const habits = state.habits.filter(h => !habitIds.has(h.id))
+  const events = state.events.filter(e => !eventIds.has(e.id))
+  const memories = (state.memories ?? []).filter(m => !eventIds.has(m.id))
+  const demoCompletions = new Map<string, number>()
+  state.tasks.forEach(t => { if (taskIds.has(t.id) && t.status === 'completed' && t.completedAt) { const date = dayKey(new Date(t.completedAt)); demoCompletions.set(date, (demoCompletions.get(date) ?? 0) + 1) } })
+  const dailyLogs = state.dailyLogs.filter(l => l.reflectionNote !== demoReflection).map(l => ({ ...l, tasksCompleted: Math.max(0, l.tasksCompleted - (demoCompletions.get(l.date) ?? 0)), streakSnapshot: Object.fromEntries(Object.entries(l.streakSnapshot).filter(([id]) => !habitIds.has(id))) }))
+  // Rebuild activity from surviving records so the seeded seven-day streak disappears.
+  const activityDates = new Set(dailyLogs.map(l => l.date))
+  tasks.forEach(t => { if (t.status === 'completed' && t.completedAt) activityDates.add(dayKey(new Date(t.completedAt))) })
+  habits.forEach(h => { if (h.lastCheckInDate) activityDates.add(h.lastCheckInDate); h.checkIns?.forEach(c => activityDates.add(c.date)); h.slipLogs.forEach(l => activityDates.add(dayKey(new Date(l.timestamp)))) })
+  memories.forEach(m => activityDates.add(dayKey(new Date(m.openedAt))))
+  return { ...state, demoCleanupVersion: 1, theme: 'paper', ghostMode: false, dailyCapacity: 360, tasks, habits, events, dailyLogs, memories, activityDates: [...activityDates].sort(), reminderInbox: (state.reminderInbox ?? []).filter(r => !(r.kind === 'task' ? taskIds : eventIds).has(r.sourceId)) }
+}
 
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 const str = (v: unknown) => typeof v === 'string'
@@ -53,6 +62,7 @@ export function validateBackup(value: unknown): value is AppState {
   if (!isObject(value) || value.version !== 1 || !oneOf(value.theme, ['paper', 'terminal']) || typeof value.ghostMode !== 'boolean' || !Number.isInteger(value.dailyCapacity) || Number(value.dailyCapacity) < 15 || Number(value.dailyCapacity) > 1440 || !date(value.lastDecayDate)) return false
   const list = (v: unknown, check: (item: Record<string, unknown>) => boolean) => Array.isArray(v) && v.length <= 10000 && v.every(item => isObject(item) && check(item))
   const unique = (v: unknown) => Array.isArray(v) && new Set(v.map(item => item.id)).size === v.length
+  if (value.demoCleanupVersion !== undefined && value.demoCleanupVersion !== 1) return false
   return list(value.habits, h => str(h.id) && str(h.title) && !!h.title && oneOf(h.type, ['build', 'break']) && count(h.hp) && Number(h.hp) <= 100 && count(h.currentStreak) && count(h.bestStreak) && Number(h.bestStreak) >= Number(h.currentStreak) && (h.lastCheckInDate === undefined || date(h.lastCheckInDate)) && (h.createdAt === undefined || timestamp(h.createdAt)) && (h.checkIns === undefined || list(h.checkIns, c => date(c.date) && timestamp(c.timestamp) && count(c.streak) && oneOf(c.outcome, ['completed', 'resisted']))) && list(h.slipLogs, l => str(l.trigger) && timestamp(l.timestamp)))
     && list(value.tasks, t => str(t.id) && str(t.title) && !!t.title && oneOf(t.priority, ['high', 'med', 'low']) && oneOf(t.estimatedMinutes, [15, 30, 60, 120]) && oneOf(t.status, ['today', 'future', 'dump', 'completed', 'graveyard']) && (t.dueDate === null || date(t.dueDate)) && timestamp(t.createdAt) && (t.completedAt === null || timestamp(t.completedAt)) && (t.status !== 'completed' || timestamp(t.completedAt)) && str(t.linkedReward) && (t.dueTime === undefined || time(t.dueTime)) && (t.buriedAt === undefined || timestamp(t.buriedAt)) && reminderFields(t))
     && list(value.events, e => str(e.id) && str(e.title) && date(e.date) && time(e.time) && oneOf(e.type, ['event', 'capsule']) && str(e.message) && (e.unlockDate === null || date(e.unlockDate)) && (e.type !== 'capsule' || date(e.unlockDate)) && (e.openedAt === undefined || timestamp(e.openedAt)) && (e.completedAt === undefined || timestamp(e.completedAt)) && reminderFields(e))
@@ -137,9 +147,9 @@ export function maintainState(state: AppState): AppState {
   const gap = elapsedDays(state.lastDecayDate)
   return { ...state, lastDecayDate: today, habits: state.habits.map(h => ({ ...h, hp: state.ghostMode ? h.hp : Math.max(0, h.hp - Math.max(0, gap - (h.lastCheckInDate === state.lastDecayDate ? 1 : 0)) * 10), currentStreak: !state.ghostMode && (!h.lastCheckInDate || elapsedDays(h.lastCheckInDate) > 1) ? 0 : h.currentStreak })), tasks: state.tasks.map(t => t.status === 'future' && t.dueDate && t.dueDate <= today ? { ...t, status: 'today' } : t) }
 }
-function initialState(): AppState {
-  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const state: unknown = JSON.parse(raw); if (validateBackup(state)) return maintainState(state) } } catch { /* Storage may be unavailable; retain a usable in-memory app. */ }
-  return createSampleState()
+export function initialState(): AppState {
+  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const state: unknown = JSON.parse(raw); if (validateBackup(state)) return maintainState(removeDemoData(state)) } } catch { /* Storage may be unavailable; retain a usable in-memory app. */ }
+  return createInitialState()
 }
 export const comboFor = (tasks: Task[], now = Date.now()) => {
   const times = tasks.filter(t => t.status === 'completed' && t.completedAt).map(t => Date.parse(t.completedAt!)).filter(t => t <= now).sort((a, b) => b - a)
@@ -202,7 +212,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     dismissReminder: id => setState(s => ({ ...s, reminderInbox: id ? (s.reminderInbox ?? []).filter(r => r.id !== id) : [] })),
     finishDay: (destination, mood, reflection) => { setState(s => ({ ...s, activityDates: activity(s), tasks: rolloverTodayTasks(s, destination), reminderInbox: (s.reminderInbox ?? []).filter(r => r.kind !== 'task' || !s.tasks.some(t => t.id === r.sourceId && t.status === 'today')), dailyLogs: [...s.dailyLogs.filter(l => l.date !== dayKey()), { date: dayKey(), mood, reflectionNote: reflection.trim(), tasksCompleted: s.tasks.filter(t => t.status === 'completed' && t.completedAt && dayKey(new Date(t.completedAt)) === dayKey()).length, streakSnapshot: Object.fromEntries(s.habits.map(h => [h.id, h.currentStreak])) }] })); notify('Day tucked away. Rest is productive, too.') },
     exportBackup: () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `dayform-backup-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); notify('Your backup is ready.') },
-    importBackup: async file => { if (file.size > 5 * 1024 * 1024) throw new Error('Choose a Dayform JSON backup smaller than 5 MB.'); let parsed: unknown; try { parsed = JSON.parse(await file.text()) } catch { throw new Error('This file isn’t valid JSON. Your current data is safe.') } if (!validateBackup(parsed)) throw new Error('This backup has missing or invalid data. Nothing was changed.'); setState(maintainState(parsed)); notify('Backup restored. Welcome back.') },
+    importBackup: async file => { if (file.size > 5 * 1024 * 1024) throw new Error('Choose a Dayform JSON backup smaller than 5 MB.'); let parsed: unknown; try { parsed = JSON.parse(await file.text()) } catch { throw new Error('This file isn’t valid JSON. Your current data is safe.') } if (!validateBackup(parsed)) throw new Error('This backup has missing or invalid data. Nothing was changed.'); setState(maintainState(removeDemoData(parsed))); notify('Backup restored. Welcome back.') },
   }
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }
